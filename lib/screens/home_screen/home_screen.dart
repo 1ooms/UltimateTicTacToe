@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/models/enum/game_mode.dart';
 import 'package:ultimate_tic_tac_toe/screens/home_screen/app_drawer.dart';
 import 'package:ultimate_tic_tac_toe/screens/home_screen/game_mode_card.dart';
@@ -76,8 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder:
-              (ctx) => GameScreen(gameMode: mode, initialSavedGame: savedGame),
+          builder: (ctx) =>
+              GameScreen(gameMode: mode, initialSavedGame: savedGame),
         ),
       );
     } else if (action == ContinueGameAction.newGame) {

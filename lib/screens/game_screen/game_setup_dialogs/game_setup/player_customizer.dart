@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../models/player_config.dart';
 import '../../../../utils/ui_helpers.dart';
@@ -38,20 +38,18 @@ class PlayerCustomizer extends StatelessWidget {
             showDialog(
               barrierColor: Colors.transparent,
               context: context,
-              builder:
-                  (context) => ScaffoldMessenger(
-                    child: Builder(
-                      builder:
-                          (context) => Scaffold(
-                            backgroundColor: Colors.transparent,
-                            body: PlayerCustomizationDialog(
-                              currentConfig: config1,
-                              otherConfig: config2,
-                              onConfirm: onChanged,
-                            ),
-                          ),
+              builder: (context) => ScaffoldMessenger(
+                child: Builder(
+                  builder: (context) => Scaffold(
+                    backgroundColor: Colors.transparent,
+                    body: PlayerCustomizationDialog(
+                      currentConfig: config1,
+                      otherConfig: config2,
+                      onConfirm: onChanged,
                     ),
                   ),
+                ),
+              ),
             );
           },
         ),

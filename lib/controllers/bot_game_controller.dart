@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+
 import '../models/enum/player.dart';
 import '../models/move_parameters.dart';
 import '../utils/bot_player/bot_isolate.dart';
@@ -11,8 +13,7 @@ class BotGameController extends ChangeNotifier {
 
   final GameController _gameController;
 
-  BotGameController({required GameController gameController})
-    : _gameController = gameController {
+  BotGameController({required this._gameController}) {
     _aiIsolate = BotIsolate(_gameController.gameSetup.botDifficulty!);
     _gameController.addListener(_handleGameStateChanged);
 

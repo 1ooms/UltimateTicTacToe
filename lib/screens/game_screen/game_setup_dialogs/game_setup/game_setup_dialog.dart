@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ultimate_tic_tac_toe/models/enum/bot_difficulty.dart';
 import 'package:ultimate_tic_tac_toe/models/enum/player_shape.dart';
 import 'package:ultimate_tic_tac_toe/screens/game_screen/game_setup_dialogs/game_setup/player_customizer.dart';
 import 'package:ultimate_tic_tac_toe/data/pref_keys.dart';
+
 import '../../../../models/enum/game_mode.dart';
 import '../../../../models/game_setup.dart';
 import '../../../../models/player_config.dart';
@@ -193,27 +194,26 @@ class _GameSetupDialogState extends State<GameSetupDialog> {
       child: AlertDialog(
         scrollable: true,
         title: Text('Setup', style: theme.textTheme.titleLarge),
-        content:
-            !isLandscape
-                ? Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    gameSetup,
-                    const SizedBox(height: 32),
-                    if (widget.gameMode == GameMode.bot) difficultyWidget,
+        content: !isLandscape
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  gameSetup,
+                  const SizedBox(height: 32),
+                  if (widget.gameMode == GameMode.bot) difficultyWidget,
+                ],
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: gameSetup),
+                  if (widget.gameMode == GameMode.bot) ...[
+                    const SizedBox(width: 32),
+                    Expanded(child: difficultyWidget),
                   ],
-                )
-                : Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: gameSetup),
-                    if (widget.gameMode == GameMode.bot) ...[
-                      const SizedBox(width: 32),
-                      Expanded(child: difficultyWidget),
-                    ],
-                  ],
-                ),
+                ],
+              ),
         actions: [
           TextButton(
             onPressed: () {

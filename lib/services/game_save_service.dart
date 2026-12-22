@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:developer' as developer;
+
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../data/pref_keys.dart';
 import '../models/enum/game_mode.dart';
 import '../models/game_data.dart';
@@ -11,7 +13,7 @@ import '../models/saved_game.dart';
 class GameSaveService {
   final SharedPreferences? _prefs;
 
-  const GameSaveService({SharedPreferences? prefs}) : _prefs = prefs;
+  const GameSaveService({this._prefs});
 
   Future<SharedPreferences> _getPrefs() async {
     return _prefs ?? await SharedPreferences.getInstance();

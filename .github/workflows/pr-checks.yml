@@ -30,7 +30,7 @@ jobs:
           # version, the runner takes the newest stable release, whose new
           # deprecations fail analyze. Keep in sync with publish.yml.
           channel: 'stable'
-          flutter-version: '3.44.0'
+          flutter-version: '3.50.4'
           cache: true
 
       - name: Install dependencies

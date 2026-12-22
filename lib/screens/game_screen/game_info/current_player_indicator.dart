@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../models/enum/player.dart';
 import '../../../../models/player_config.dart';
@@ -41,17 +41,17 @@ class _CurrentPlayerIndicatorState extends State<CurrentPlayerIndicator> {
             : buildIcon(widget.player2.shape, widget.player2.color, 28),
         widget.playingAgainstBot
             ? widget.currentPlayer == Player.two
-                ? const Text(' (Bot)')
-                : const Text(' (You)')
+                  ? const Text(' (Bot)')
+                  : const Text(' (You)')
             : const SizedBox(),
         widget.playingOnline
             ? widget.isHost ?? false
-                ? widget.currentPlayer == Player.one
-                    ? const Text(' (You)')
-                    : const Text(' (Opponent)')
-                : widget.currentPlayer == Player.one
-                ? const Text(' (Opponent)')
-                : const Text(' (You)')
+                  ? widget.currentPlayer == Player.one
+                        ? const Text(' (You)')
+                        : const Text(' (Opponent)')
+                  : widget.currentPlayer == Player.one
+                  ? const Text(' (Opponent)')
+                  : const Text(' (You)')
             : const SizedBox(),
       ],
     );

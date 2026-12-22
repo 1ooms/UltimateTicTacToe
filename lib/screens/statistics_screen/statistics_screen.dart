@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../controllers/stats_controller.dart';
 import '../../extensions/string_extension.dart';
 import '../../models/enum/bot_difficulty.dart';
@@ -344,8 +345,9 @@ class _DifficultyTile extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final winRateText =
-        played > 0 ? '${((wins / played) * 100).toStringAsFixed(0)}%' : '0%';
+    final winRateText = played > 0
+        ? '${((wins / played) * 100).toStringAsFixed(0)}%'
+        : '0%';
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),

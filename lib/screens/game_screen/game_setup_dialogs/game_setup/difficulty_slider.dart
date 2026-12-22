@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../extensions/string_extension.dart';
 import '../../../../models/enum/bot_difficulty.dart';
@@ -30,15 +30,14 @@ class DifficultySlider extends StatelessWidget {
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children:
-              BotDifficulty.values
-                  .map(
-                    (d) => Text(
-                      d.name.capitalize(),
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  )
-                  .toList(),
+          children: BotDifficulty.values
+              .map(
+                (d) => Text(
+                  d.name.capitalize(),
+                  style: const TextStyle(fontSize: 12),
+                ),
+              )
+              .toList(),
         ),
       ],
     );

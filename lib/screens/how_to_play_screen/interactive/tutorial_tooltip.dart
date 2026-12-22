@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/models/tutorial_step.dart';
 
 class TutorialTooltip extends StatelessWidget {
