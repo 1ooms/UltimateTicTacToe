@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ultimate_tic_tac_toe/controllers/audio_controller.dart';
 import 'package:ultimate_tic_tac_toe/data/tutorial_steps.dart';
@@ -20,45 +20,48 @@ void main() {
       expect(tutorialSteps.last.phase, equals(TutorialPhase.finished));
     });
 
-    test('Plays through entire tutorial sequence with fast-forwarding', () async {
-      final controller = TutorialGameController(steps: tutorialSteps);
+    test(
+      'Plays through entire tutorial sequence with fast-forwarding',
+      () async {
+        final controller = TutorialGameController(steps: tutorialSteps);
 
-      while (!controller.isFinished) {
-        final step = controller.currentStep;
+        while (!controller.isFinished) {
+          final step = controller.currentStep;
 
-        if (step.phase == TutorialPhase.userMove) {
-          // Verify that tapping a wrong square returns false and does not advance
-          final wrongTapHandled = controller.handleUserTap(
-            (step.boardIndex! + 1) % 9,
-            step.cellIndex!,
-          );
-          expect(wrongTapHandled, isFalse);
+          if (step.phase == TutorialPhase.userMove) {
+            // Verify that tapping a wrong square returns false and does not advance
+            final wrongTapHandled = controller.handleUserTap(
+              (step.boardIndex! + 1) % 9,
+              step.cellIndex!,
+            );
+            expect(wrongTapHandled, isFalse);
 
-          // Tap the correct square
-          final handled = controller.handleUserTap(
-            step.boardIndex!,
-            step.cellIndex!,
-          );
-          expect(handled, isTrue);
-        } else if (step.phase == TutorialPhase.autoMove ||
-            step.phase == TutorialPhase.fastForward) {
-          // Wait for auto move or fast forward to complete
-          while (controller.isInteractionLocked) {
-            await Future.delayed(const Duration(milliseconds: 30));
+            // Tap the correct square
+            final handled = controller.handleUserTap(
+              step.boardIndex!,
+              step.cellIndex!,
+            );
+            expect(handled, isTrue);
+          } else if (step.phase == TutorialPhase.autoMove ||
+              step.phase == TutorialPhase.fastForward) {
+            // Wait for auto move or fast forward to complete
+            while (controller.isInteractionLocked) {
+              await Future.delayed(const Duration(milliseconds: 30));
+            }
+            controller.advance();
+          } else {
+            // Non-move steps: advance
+            controller.advance();
           }
-          controller.advance();
-        } else {
-          // Non-move steps: advance
-          controller.advance();
         }
-      }
 
-      expect(controller.isFinished, isTrue);
-      expect(controller.game.overallWinner, equals(Player.one));
-      expect(controller.game.gameFinished, isTrue);
+        expect(controller.isFinished, isTrue);
+        expect(controller.game.overallWinner, equals(Player.one));
+        expect(controller.game.gameFinished, isTrue);
 
-      controller.dispose();
-    });
+        controller.dispose();
+      },
+    );
   });
 
   group('InteractiveTutorial Widget & Responsive Layouts', () {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class InteractiveTutorialLandscapeLayout extends StatelessWidget {
   final Widget boardWidget;
@@ -26,9 +26,7 @@ class InteractiveTutorialLandscapeLayout extends StatelessWidget {
               vertical: 8.0,
             ),
             child: Row(
-              children: [
-                AspectRatio(aspectRatio: 1, child: boardWidget),
-              ],
+              children: [AspectRatio(aspectRatio: 1, child: boardWidget)],
             ),
           ),
         ),

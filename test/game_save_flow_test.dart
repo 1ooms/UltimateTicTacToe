@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ultimate_tic_tac_toe/controllers/ad_controller.dart';
@@ -62,6 +62,16 @@ void main() {
     );
   }
 
+  /// Pumps enough frames for route and dialog transitions to finish.
+  ///
+  /// `pumpAndSettle` cannot be used once the game screen is waiting for
+  /// setup, because its loading spinner animates indefinitely.
+  Future<void> pumpUntilGameScreenSettles(WidgetTester tester) async {
+    for (var frame = 0; frame < 10; frame++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
   testWidgets('tapping local game with no saved game opens GameScreen setup', (
     tester,
   ) async {
@@ -73,7 +83,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.widgetWithText(GameModeCard, 'Local game'));
-    await tester.pumpAndSettle();
+    await pumpUntilGameScreenSettles(tester);
 
     // No ContinueGameDialog
     expect(find.byType(ContinueGameDialog), findsNothing);
@@ -140,7 +150,7 @@ void main() {
 
       // Tap 'New Game'
       await tester.tap(find.widgetWithText(ElevatedButton, 'New Game'));
-      await tester.pumpAndSettle();
+      await pumpUntilGameScreenSettles(tester);
 
       // Saved game should be cleared
       expect(await saveService.hasSavedGame(GameMode.local), isFalse);

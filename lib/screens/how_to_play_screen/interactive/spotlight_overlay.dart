@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SpotlightOverlay extends StatelessWidget {
   final Rect? targetRect;
@@ -83,11 +83,10 @@ class _SpotlightPainter extends CustomPainter {
 
     // 3. Draw pulsing glowing border around the cutout
     final pulseAlpha = (160 + (95 * pulseValue)).clamp(0, 255).round();
-    final borderPaint =
-        Paint()
-          ..color = borderColor.withAlpha(pulseAlpha)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5 + (1.5 * pulseValue);
+    final borderPaint = Paint()
+      ..color = borderColor.withAlpha(pulseAlpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5 + (1.5 * pulseValue);
 
     canvas.drawRRect(rrect, borderPaint);
   }

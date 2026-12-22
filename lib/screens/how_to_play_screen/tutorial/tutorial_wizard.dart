@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/data/tutorial_pages.dart';
 import 'package:ultimate_tic_tac_toe/screens/how_to_play_screen/tutorial/static_board.dart';
 import 'package:ultimate_tic_tac_toe/screens/how_to_play_screen/tutorial/static_board_state.dart';
@@ -74,102 +74,98 @@ class _TutorialWizardState extends State<TutorialWizard> {
               final boardState = buildStaticBoardState(page.moves);
               final gameFinished = boardState.overallWinner != null;
 
-              Widget playerStatusIndicator =
-                  gameFinished
-                      ? WinnerIndicator(
-                        overallWinner: boardState.overallWinner!,
-                        player1: player1,
-                        player2: player2,
-                        playingAgainstBot: false,
-                      )
-                      : CurrentPlayerIndicator(
-                        currentPlayer: boardState.currentPlayer,
-                        player1: player1,
-                        player2: player2,
-                        playingAgainstBot: false,
-                        playingOnline: false,
-                        isHost: false,
-                      );
+              Widget playerStatusIndicator = gameFinished
+                  ? WinnerIndicator(
+                      overallWinner: boardState.overallWinner!,
+                      player1: player1,
+                      player2: player2,
+                      playingAgainstBot: false,
+                    )
+                  : CurrentPlayerIndicator(
+                      currentPlayer: boardState.currentPlayer,
+                      player1: player1,
+                      player2: player2,
+                      playingAgainstBot: false,
+                      playingOnline: false,
+                      isHost: false,
+                    );
 
               return Padding(
                 padding: const EdgeInsets.all(16),
-                child:
-                    !isLandscape
-                        ? Column(
-                          children: [
-                            playerStatusIndicator,
-                            const SizedBox(height: 16),
-                            Expanded(
-                              child: StaticBoard(
-                                moveHistory: page.moves,
-                                player1: player1,
-                                player2: player2,
-                                gameFinished: gameFinished,
+                child: !isLandscape
+                    ? Column(
+                        children: [
+                          playerStatusIndicator,
+                          const SizedBox(height: 16),
+                          Expanded(
+                            child: StaticBoard(
+                              moveHistory: page.moves,
+                              player1: player1,
+                              player2: player2,
+                              gameFinished: gameFinished,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            page.explanation,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      )
+                    : LayoutBuilder(
+                        builder: (context, constraints) {
+                          final totalWidth = constraints.maxWidth;
+                          final totalHeight = constraints.maxHeight;
+
+                          final boardSize = totalHeight;
+                          final leftPanelWidth = totalWidth * 0.5;
+                          final rightPanelWidth =
+                              totalWidth - boardSize - leftPanelWidth;
+
+                          return Row(
+                            children: [
+                              SizedBox(
+                                width: leftPanelWidth,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 32.0,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      page.explanation,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              page.explanation,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        )
-                        : LayoutBuilder(
-                          builder: (context, constraints) {
-                            final totalWidth = constraints.maxWidth;
-                            final totalHeight = constraints.maxHeight;
-
-                            final boardSize = totalHeight;
-                            final leftPanelWidth = totalWidth * 0.5;
-                            final rightPanelWidth =
-                                totalWidth - boardSize - leftPanelWidth;
-
-                            return Row(
-                              children: [
-                                SizedBox(
-                                  width: leftPanelWidth,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 32.0,
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        page.explanation,
-                                        style:
-                                            Theme.of(
-                                              context,
-                                            ).textTheme.bodyLarge,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
+                              SizedBox(
+                                width: boardSize,
+                                height: boardSize,
+                                child: StaticBoard(
+                                  moveHistory: page.moves,
+                                  player1: player1,
+                                  player2: player2,
+                                  gameFinished: gameFinished,
+                                ),
+                              ),
+                              SizedBox(
+                                width: rightPanelWidth,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [playerStatusIndicator],
                                   ),
                                 ),
-                                SizedBox(
-                                  width: boardSize,
-                                  height: boardSize,
-                                  child: StaticBoard(
-                                    moveHistory: page.moves,
-                                    player1: player1,
-                                    player2: player2,
-                                    gameFinished: gameFinished,
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: rightPanelWidth,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [playerStatusIndicator],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
               );
             },
           ),
@@ -190,8 +186,9 @@ class _TutorialWizardState extends State<TutorialWizard> {
           children: [
             IconButton(
               icon: const Icon(Icons.chevron_left),
-              onPressed:
-                  _currentPage > 0 ? () => _goTo(_currentPage - 1) : null,
+              onPressed: _currentPage > 0
+                  ? () => _goTo(_currentPage - 1)
+                  : null,
             ),
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -203,12 +200,10 @@ class _TutorialWizardState extends State<TutorialWizard> {
                   width: isActive ? 12 : 8,
                   height: isActive ? 12 : 8,
                   decoration: BoxDecoration(
-                    color:
-                        isActive
-                            ? Theme.of(context).colorScheme.primary
-                            : Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withAlpha(100),
+                    color: isActive
+                        ? Theme.of(context).colorScheme.primary
+                        : Theme.of(context).colorScheme.onSurface
+                              .withAlpha(100),
                     shape: BoxShape.circle,
                   ),
                 );
@@ -216,10 +211,9 @@ class _TutorialWizardState extends State<TutorialWizard> {
             ),
             IconButton(
               icon: const Icon(Icons.chevron_right),
-              onPressed:
-                  _currentPage < pages.length - 1
-                      ? () => _goTo(_currentPage + 1)
-                      : null,
+              onPressed: _currentPage < pages.length - 1
+                  ? () => _goTo(_currentPage + 1)
+                  : null,
             ),
           ],
         ),

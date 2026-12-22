@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class InteractiveTutorialPortraitLayout extends StatelessWidget {
   final Widget boardWidget;
@@ -25,11 +25,7 @@ class InteractiveTutorialPortraitLayout extends StatelessWidget {
               horizontal: 16.0,
               vertical: 8.0,
             ),
-            child: Column(
-              children: [
-                boardWidget,
-              ],
-            ),
+            child: Column(children: [boardWidget]),
           ),
         ),
 

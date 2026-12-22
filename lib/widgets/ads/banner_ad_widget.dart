@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ultimate_tic_tac_toe/controllers/ad_controller.dart';
 
@@ -82,10 +82,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
           child: SizedBox(
             width: widget.adSize.width.toDouble(),
             height: widget.adSize.height.toDouble(),
-            child:
-                (showAd && _bannerAd != null)
-                    ? AdWidget(ad: _bannerAd!)
-                    : const SizedBox(),
+            child: (showAd && _bannerAd != null)
+                ? AdWidget(ad: _bannerAd!)
+                : const SizedBox(),
           ),
         );
       },

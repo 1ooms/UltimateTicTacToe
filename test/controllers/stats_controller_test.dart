@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ultimate_tic_tac_toe/controllers/stats_controller.dart';
@@ -561,27 +562,24 @@ void main() {
       },
     );
 
-    test(
-      'bot draw increments totalDraws and unlocks draw achievement without bot win',
-      () async {
-        expect(controller.stats.totalDraws, equals(0));
-        controller.recordBotGamePlayed(
-          won: false,
-          difficulty: BotDifficulty.hard,
-          isDraw: true,
-        );
-        await Future<void>.delayed(Duration.zero);
+    test('bot draw increments totalDraws and unlocks draw achievement without bot win', () async {
+      expect(controller.stats.totalDraws, equals(0));
+      controller.recordBotGamePlayed(
+        won: false,
+        difficulty: BotDifficulty.hard,
+        isDraw: true,
+      );
+      await Future<void>.delayed(Duration.zero);
 
-        expect(controller.stats.botGamesPlayed, equals(1));
-        expect(controller.stats.botDrawsFor(BotDifficulty.hard), equals(1));
-        expect(controller.stats.totalDraws, equals(1));
-        expect(controller.stats.botWinsFor(BotDifficulty.hard), equals(0));
-        expect(
-          fakePlayGamesService.unlockedAchievements,
-          contains(AchievementIds.drawGame),
-        );
-      },
-    );
+      expect(controller.stats.botGamesPlayed, equals(1));
+      expect(controller.stats.botDrawsFor(BotDifficulty.hard), equals(1));
+      expect(controller.stats.totalDraws, equals(1));
+      expect(controller.stats.botWinsFor(BotDifficulty.hard), equals(0));
+      expect(
+        fakePlayGamesService.unlockedAchievements,
+        contains(AchievementIds.drawGame),
+      );
+    });
 
     test('non-draw game does not unlock draw achievement', () async {
       controller.recordLocalGamePlayed(winner: Player.one);

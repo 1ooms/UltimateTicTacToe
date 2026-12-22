@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/models/enum/lobby_state.dart';
 import 'package:ultimate_tic_tac_toe/controllers/online_game_controller.dart';
 
@@ -52,7 +52,10 @@ class _OnlineSetupDialogState extends State<OnlineSetupDialog>
     final content = [
       TabBar(
         controller: tabController,
-        tabs: [Tab(text: 'Host'), Tab(text: 'Join')],
+        tabs: [
+          Tab(text: 'Host'),
+          Tab(text: 'Join'),
+        ],
       ),
       SizedBox(
         height: 150,
@@ -66,103 +69,105 @@ class _OnlineSetupDialogState extends State<OnlineSetupDialog>
                 readyToStart
                     ? SizedBox()
                     : Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          ElevatedButton(
-                            onPressed:
-                                waitingForGuest ? null : _startHostingGame,
-                            child: const Text("Host game"),
-                          ),
-                          SizedBox(width: 8),
-                          ElevatedButton(
-                            onPressed:
-                                waitingForGuest ? _stopHostingGame : null,
-                            child: const Text("Cancel"),
-                          ),
-                        ],
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ElevatedButton(
+                              onPressed: waitingForGuest
+                                  ? null
+                                  : _startHostingGame,
+                              child: const Text("Host game"),
+                            ),
+                            SizedBox(width: 8),
+                            ElevatedButton(
+                              onPressed: waitingForGuest
+                                  ? _stopHostingGame
+                                  : null,
+                              child: const Text("Cancel"),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
                 hostLoading ? CircularProgressIndicator() : SizedBox(),
                 waitingForGuest
                     ? Column(
-                      children: [
-                        Text(
-                          "Join code: $passCode",
-                          textAlign: TextAlign.center,
-                          style: textTheme.titleLarge,
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          "Waiting for other player...",
-                          textAlign: TextAlign.center,
-                          style: textTheme.bodyLarge,
-                        ),
-                      ],
-                    )
+                        children: [
+                          Text(
+                            "Join code: $passCode",
+                            textAlign: TextAlign.center,
+                            style: textTheme.titleLarge,
+                          ),
+                          SizedBox(height: 8),
+                          Text(
+                            "Waiting for other player...",
+                            textAlign: TextAlign.center,
+                            style: textTheme.bodyLarge,
+                          ),
+                        ],
+                      )
                     : const SizedBox(),
                 readyToStart
                     ? Column(
-                      children: [
-                        SizedBox(height: 32),
-                        Text(
-                          "Another player has joined!",
-                          textAlign: TextAlign.center,
-                          style: textTheme.bodyLarge,
-                        ),
-                        SizedBox(height: 8),
-                        ElevatedButton(
-                          onPressed: () {
-                            Navigator.of(context).pop(
-                              OnlineSetup(
-                                lobbyCode: passCode!,
-                                isHost: true,
-                                gameSetup: null,
-                              ),
-                            );
-                          },
-                          child: const Text('Continue'),
-                        ),
-                      ],
-                    )
+                        children: [
+                          SizedBox(height: 32),
+                          Text(
+                            "Another player has joined!",
+                            textAlign: TextAlign.center,
+                            style: textTheme.bodyLarge,
+                          ),
+                          SizedBox(height: 8),
+                          ElevatedButton(
+                            onPressed: () {
+                              Navigator.of(context).pop(
+                                OnlineSetup(
+                                  lobbyCode: passCode!,
+                                  isHost: true,
+                                  gameSetup: null,
+                                ),
+                              );
+                            },
+                            child: const Text('Continue'),
+                          ),
+                        ],
+                      )
                     : const SizedBox(),
               ],
             ),
             waitingForHostToStart
                 ? Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      "Waiting for host\nto start game.",
-                      style: textTheme.bodyLarge,
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(height: 16),
-                    CircularProgressIndicator(),
-                  ],
-                )
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Waiting for host\nto start game.",
+                        style: textTheme.bodyLarge,
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: 16),
+                      CircularProgressIndicator(),
+                    ],
+                  )
                 : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextField(
-                      controller: textFieldController,
-                      onChanged: (text) {
-                        _updateTextField();
-                      },
-                      decoration: InputDecoration(labelText: "Enter code"),
-                    ),
-                    SizedBox(height: 16),
-                    joinLoading
-                        ? CircularProgressIndicator()
-                        : ElevatedButton(
-                          onPressed: joinButtonActive ? _joinGame : null,
-                          child: const Text("Join game"),
-                        ),
-                  ],
-                ),
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextField(
+                        controller: textFieldController,
+                        onChanged: (text) {
+                          _updateTextField();
+                        },
+                        decoration: InputDecoration(labelText: "Enter code"),
+                      ),
+                      SizedBox(height: 16),
+                      joinLoading
+                          ? CircularProgressIndicator()
+                          : ElevatedButton(
+                              onPressed: joinButtonActive ? _joinGame : null,
+                              child: const Text("Join game"),
+                            ),
+                    ],
+                  ),
           ],
         ),
       ),

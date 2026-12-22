@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../models/enum/game_mode.dart';
 
@@ -25,12 +25,12 @@ class DrawDialog extends StatelessWidget {
         gameMode == GameMode.online && isHost != true
             ? const SizedBox()
             : TextButton(
-              onPressed: () {
-                Navigator.of(context).pop(); // Close dialog
-                onPlayAgain();
-              },
-              child: const Text('Play Again'),
-            ),
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close dialog
+                  onPlayAgain();
+                },
+                child: const Text('Play Again'),
+              ),
         TextButton(
           onPressed: () {
             Navigator.of(context).pop(); // Close dialog

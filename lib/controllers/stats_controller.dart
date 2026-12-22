@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:developer' as developer;
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../data/achievement_ids.dart';
 import '../data/pref_keys.dart';
 import '../models/enum/bot_difficulty.dart';
@@ -99,10 +101,12 @@ class StatsController extends ChangeNotifier {
 
     _stats = _stats.copyWith(
       localGamesPlayed: _stats.localGamesPlayed + 1,
-      localPlayer1Wins:
-          isP1Win ? _stats.localPlayer1Wins + 1 : _stats.localPlayer1Wins,
-      localPlayer2Wins:
-          isP2Win ? _stats.localPlayer2Wins + 1 : _stats.localPlayer2Wins,
+      localPlayer1Wins: isP1Win
+          ? _stats.localPlayer1Wins + 1
+          : _stats.localPlayer1Wins,
+      localPlayer2Wins: isP2Win
+          ? _stats.localPlayer2Wins + 1
+          : _stats.localPlayer2Wins,
       localDraws: isDraw ? _stats.localDraws + 1 : _stats.localDraws,
     );
     notifyListeners();

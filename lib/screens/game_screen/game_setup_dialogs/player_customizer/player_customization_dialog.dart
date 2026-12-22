@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/screens/game_screen/game_setup_dialogs/player_customizer/shape_selector_grid.dart';
 
 import '../../../../models/enum/player_shape.dart';
@@ -81,28 +81,27 @@ class _PlayerCustomizationDialogState extends State<PlayerCustomizationDialog> {
 
     final preview = buildPreview(colorScheme);
 
-    final layout =
-        isLandscape
-            ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(width: 3 * 48 + 2 * 8, child: shapeSelector),
-                const SizedBox(width: 24),
-                SizedBox(width: 4 * 48 + 3 * 8, child: colorSelector),
-                const SizedBox(width: 24),
-                preview,
-              ],
-            )
-            : Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                shapeSelector,
-                const SizedBox(height: 12),
-                colorSelector,
-                const SizedBox(height: 16),
-                preview,
-              ],
-            );
+    final layout = isLandscape
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(width: 3 * 48 + 2 * 8, child: shapeSelector),
+              const SizedBox(width: 24),
+              SizedBox(width: 4 * 48 + 3 * 8, child: colorSelector),
+              const SizedBox(width: 24),
+              preview,
+            ],
+          )
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              shapeSelector,
+              const SizedBox(height: 12),
+              colorSelector,
+              const SizedBox(height: 16),
+              preview,
+            ],
+          );
 
     return AlertDialog(
       scrollable: true,

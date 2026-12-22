@@ -49,8 +49,7 @@ final List<TutorialStep> tutorialSteps = [
 
   const TutorialStep(
     phase: TutorialPhase.activeBoard,
-    explanation:
-        'Because your opponent picked the center square, you are sent to the center board.',
+    explanation: 'Because your opponent picked the center square, you are sent to the center board.',
     boardIndex: 4,
     spotlightKind: SpotlightKind.subBoard,
   ),
@@ -65,8 +64,7 @@ final List<TutorialStep> tutorialSteps = [
 
   const TutorialStep(
     phase: TutorialPhase.moveConsequence,
-    explanation:
-        'You chose the center square again, so your opponent is forced to play in the center board too.',
+    explanation: 'You chose the center square again, so your opponent is forced to play in the center board too.',
     boardIndex: 4,
     spotlightKind: SpotlightKind.subBoard,
   ),
@@ -97,8 +95,7 @@ final List<TutorialStep> tutorialSteps = [
 
   const TutorialStep(
     phase: TutorialPhase.moveConsequence,
-    explanation:
-        'Since you picked the top-left square, your opponent must play in the top-left board.',
+    explanation: 'Since you picked the top-left square, your opponent must play in the top-left board.',
     boardIndex: 0,
     spotlightKind: SpotlightKind.subBoard,
   ),
@@ -148,8 +145,7 @@ final List<TutorialStep> tutorialSteps = [
 
   const TutorialStep(
     phase: TutorialPhase.fastForward,
-    explanation:
-        'Let’s fast-forward to see what happens when a player is sent to a board that is already won...',
+    explanation: 'Let’s fast-forward to see what happens when a player is sent to a board that is already won...',
     spotlightKind: SpotlightKind.none,
     fastForwardMoves: [(8, 0), (0, 8), (8, 7)],
   ),
@@ -176,8 +172,7 @@ final List<TutorialStep> tutorialSteps = [
 
   const TutorialStep(
     phase: TutorialPhase.autoMove,
-    explanation:
-        'Using their free move, your opponent chose to play on the center square of the center-right board.',
+    explanation: 'Using their free move, your opponent chose to play on the center square of the center-right board.',
     boardIndex: 5,
     cellIndex: 4,
     spotlightKind: SpotlightKind.cell,
