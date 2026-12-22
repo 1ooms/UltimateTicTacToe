@@ -26,9 +26,7 @@ class InteractiveTutorialLandscapeLayout extends StatelessWidget {
               vertical: 8.0,
             ),
             child: Row(
-              children: [
-                AspectRatio(aspectRatio: 1, child: boardWidget),
-              ],
+              children: [AspectRatio(aspectRatio: 1, child: boardWidget)],
             ),
           ),
         ),

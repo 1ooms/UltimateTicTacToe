@@ -65,8 +65,7 @@ class GameStats {
   int get totalBotDraws => botDraws.values.fold(0, (sum, count) => sum + count);
 
   /// Total draws across all game modes.
-  int get totalDraws =>
-      (localDraws + onlineDraws + totalBotDraws);
+  int get totalDraws => (localDraws + onlineDraws + totalBotDraws);
 
   /// Number of games played for a specific bot difficulty.
   int botGamesFor(BotDifficulty difficulty) =>
