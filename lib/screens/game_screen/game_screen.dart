@@ -576,3 +576,22 @@ class _WaitingForGameIndicator extends StatelessWidget {
     );
   }
 }
+
+/// Placeholder shown until the game setup is complete and play can begin.
+class _WaitingForGameIndicator extends StatelessWidget {
+  const _WaitingForGameIndicator();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("Waiting for game to start..."),
+          SizedBox(height: 16),
+          CircularProgressIndicator(),
+        ],
+      ),
+    );
+  }
+}
