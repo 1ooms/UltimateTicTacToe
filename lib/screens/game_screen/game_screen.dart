@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:confetti/confetti.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/extensions/string_extension.dart';
 import 'package:ultimate_tic_tac_toe/models/enum/game_mode.dart';
 import 'package:ultimate_tic_tac_toe/models/online_setup.dart';
@@ -114,11 +115,8 @@ class _GameScreenState extends State<GameScreen> {
     final gameSetupResult = await showDialog<GameSetup>(
       barrierDismissible: false,
       context: context,
-      builder:
-          (context) => GameSetupDialog(
-            gameMode: widget.gameMode,
-            gameStarted: gameStarted,
-          ),
+      builder: (context) =>
+          GameSetupDialog(gameMode: widget.gameMode, gameStarted: gameStarted),
     );
 
     if (gameSetupResult != null) {
@@ -155,9 +153,8 @@ class _GameScreenState extends State<GameScreen> {
     final onlineSetup = await showDialog<OnlineSetup>(
       barrierDismissible: false,
       context: context,
-      builder:
-          (context) =>
-              OnlineSetupDialog(onlineGameController: onlineGameController!),
+      builder: (context) =>
+          OnlineSetupDialog(onlineGameController: onlineGameController!),
     );
 
     if (onlineSetup != null) {
@@ -274,12 +271,11 @@ class _GameScreenState extends State<GameScreen> {
         statsController.recordLocalGamePlayed(winner: winner, isDraw: isDraw);
         break;
       case GameMode.online:
-        final bool userWon =
-            isDraw
-                ? false
-                : (winner != null && localPlayer != null
-                    ? winner == localPlayer
-                    : false);
+        final bool userWon = isDraw
+            ? false
+            : (winner != null && localPlayer != null
+                  ? winner == localPlayer
+                  : false);
         statsController.recordOnlineGamePlayed(won: userWon, isDraw: isDraw);
         break;
       case GameMode.bot:
@@ -300,43 +296,40 @@ class _GameScreenState extends State<GameScreen> {
       _gameSaveService.clearSavedGame(widget.gameMode);
     }
 
-    Color winnerColor =
-        winner == Player.one
-            ? gameSetup.player1.color
-            : gameSetup.player2.color;
+    Color winnerColor = winner == Player.one
+        ? gameSetup.player1.color
+        : gameSetup.player2.color;
 
     _isEndDialogOpen = true;
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder:
-          (ctx) => Stack(
-            alignment: Alignment.topCenter,
-            children: [
-              WinDialog(
-                gameMode: widget.gameMode,
-                isHost: isHost,
-                winningPlayer: winner,
-                winnerConfig:
-                    winner == Player.one
-                        ? gameSetup.player1
-                        : gameSetup.player2,
-                viewingBoard: _gameController?.gameFinished ?? true,
-                confettiController: _confettiController,
-                onPlayAgain: _handlePlayAgain,
-                onViewBoard: () {
-                  // Ensure UI rebuilds if they dismiss the dialog to view board.
-                },
-                buildIcon: buildIcon,
-              ),
-              ConfettiWidget(
-                key: ValueKey(winnerColor),
-                confettiController: _confettiController,
-                blastDirection: pi / 2,
-                colors: [winnerColor],
-              ),
-            ],
+      builder: (ctx) => Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          WinDialog(
+            gameMode: widget.gameMode,
+            isHost: isHost,
+            winningPlayer: winner,
+            winnerConfig: winner == Player.one
+                ? gameSetup.player1
+                : gameSetup.player2,
+            viewingBoard: _gameController?.gameFinished ?? true,
+            confettiController: _confettiController,
+            onPlayAgain: _handlePlayAgain,
+            onViewBoard: () {
+              // Ensure UI rebuilds if they dismiss the dialog to view board.
+            },
+            buildIcon: buildIcon,
           ),
+          ConfettiWidget(
+            key: ValueKey(winnerColor),
+            confettiController: _confettiController,
+            blastDirection: pi / 2,
+            colors: [winnerColor],
+          ),
+        ],
+      ),
     ).then((_) {
       _isEndDialogOpen = false;
     });
@@ -358,13 +351,12 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder:
-          (ctx) => DrawDialog(
-            gameMode: widget.gameMode,
-            isHost: isHost,
-            onPlayAgain: _handlePlayAgain,
-            onViewBoard: () {},
-          ),
+      builder: (ctx) => DrawDialog(
+        gameMode: widget.gameMode,
+        isHost: isHost,
+        onPlayAgain: _handlePlayAgain,
+        onViewBoard: () {},
+      ),
     ).then((_) {
       _isEndDialogOpen = false;
     });
@@ -374,11 +366,10 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       barrierDismissible: false,
       context: context,
-      builder:
-          (context) => SessionEndedDialog(
-            onlineGameController: onlineGameController,
-            lobbyCode: lobbyCode,
-          ),
+      builder: (context) => SessionEndedDialog(
+        onlineGameController: onlineGameController,
+        lobbyCode: lobbyCode,
+      ),
     );
   }
 
@@ -432,22 +423,21 @@ class _GameScreenState extends State<GameScreen> {
     final PlayerConfig p2 = gameSetup.player2;
     final bool playingAgainstBot = widget.gameMode == GameMode.bot;
 
-    Widget playerStatusIndicator =
-        gameFinished
-            ? WinnerIndicator(
-              overallWinner: overallWinner,
-              player1: p1,
-              player2: p2,
-              playingAgainstBot: playingAgainstBot,
-            )
-            : CurrentPlayerIndicator(
-              currentPlayer: currentPlayer,
-              player1: p1,
-              player2: p2,
-              playingAgainstBot: playingAgainstBot,
-              playingOnline: widget.gameMode == GameMode.online,
-              isHost: isHost,
-            );
+    Widget playerStatusIndicator = gameFinished
+        ? WinnerIndicator(
+            overallWinner: overallWinner,
+            player1: p1,
+            player2: p2,
+            playingAgainstBot: playingAgainstBot,
+          )
+        : CurrentPlayerIndicator(
+            currentPlayer: currentPlayer,
+            player1: p1,
+            player2: p2,
+            playingAgainstBot: playingAgainstBot,
+            playingOnline: widget.gameMode == GameMode.online,
+            isHost: isHost,
+          );
 
     final aiThinkingIndicator = BotThinkingIndicator(visible: aiThinking);
     final playAgainButton = PlayAgainButton(
@@ -477,10 +467,7 @@ class _GameScreenState extends State<GameScreen> {
     Widget buildBodyContent() {
       if (gameStarted && _gameController != null) {
         return ListenableBuilder(
-          listenable: Listenable.merge([
-            _gameController!,
-            if (botGameController != null) botGameController!,
-          ]),
+          listenable: Listenable.merge([_gameController!, ?botGameController]),
           builder: (context, child) {
             final controller = _gameController!;
             final boardWidget = UltimateBoard(
@@ -542,10 +529,8 @@ class _GameScreenState extends State<GameScreen> {
           foregroundColor: Colors.white,
           title: Text(
             '${widget.gameMode.name.capitalize()} Game',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
           ),
           actions: [
             if (widget.gameMode != GameMode.online)
@@ -578,8 +563,9 @@ class _GameScreenState extends State<GameScreen> {
           ),
           child: buildBodyContent(),
         ),
-        bottomNavigationBar:
-            isLandscape ? const SizedBox() : const BannerAdWidget(),
+        bottomNavigationBar: isLandscape
+            ? const SizedBox()
+            : const BannerAdWidget(),
       ),
     );
   }

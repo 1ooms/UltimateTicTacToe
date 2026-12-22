@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../models/enum/player.dart';
 import '../../../models/player_config.dart';
@@ -34,8 +34,8 @@ class _WinnerIndicatorState extends State<WinnerIndicator> {
               : buildIcon(widget.player2.shape, widget.player2.color, 28),
           widget.playingAgainstBot
               ? widget.overallWinner == Player.two
-                  ? const Text(' (Bot)')
-                  : const Text(' (You)')
+                    ? const Text(' (Bot)')
+                    : const Text(' (You)')
               : const SizedBox(),
         ],
       );

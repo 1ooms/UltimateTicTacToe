@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../models/enum/game_mode.dart';
 
 enum ContinueGameAction { continueGame, newGame }
@@ -18,14 +19,13 @@ class ContinueGameDialog extends StatelessWidget {
         spacing: 12,
         children: [
           ElevatedButton(
-            onPressed:
-                () => Navigator.of(context).pop(ContinueGameAction.newGame),
+            onPressed: () =>
+                Navigator.of(context).pop(ContinueGameAction.newGame),
             child: const Text('New Game'),
           ),
           FilledButton(
-            onPressed:
-                () =>
-                    Navigator.of(context).pop(ContinueGameAction.continueGame),
+            onPressed: () =>
+                Navigator.of(context).pop(ContinueGameAction.continueGame),
             child: const Text('Continue'),
           ),
         ],

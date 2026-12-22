@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/data/tutorial_steps.dart';
 import 'package:ultimate_tic_tac_toe/models/tutorial_step.dart';
 import 'package:ultimate_tic_tac_toe/screens/how_to_play_screen/interactive/exit_tutorial_dialog.dart';
@@ -128,11 +128,10 @@ class _InteractiveTutorialState extends State<InteractiveTutorial>
     if (_previousRect == null) return _targetRect;
     if (_targetRect == null) return _previousRect;
 
-    final t =
-        CurvedAnimation(
-          parent: _spotlightController,
-          curve: Curves.easeInOut,
-        ).value;
+    final t = CurvedAnimation(
+      parent: _spotlightController,
+      curve: Curves.easeInOut,
+    ).value;
     return Rect.lerp(_previousRect, _targetRect, t);
   }
 
@@ -234,14 +233,13 @@ class _InteractiveTutorialState extends State<InteractiveTutorial>
       onFinish: () => Navigator.of(context).pop(),
     );
 
-    final skipButton =
-        !_controller.isFinished
-            ? TextButton(
-              onPressed: _handleExit,
-              style: TextButton.styleFrom(foregroundColor: Colors.white),
-              child: const Text('Skip tutorial'),
-            )
-            : null;
+    final skipButton = !_controller.isFinished
+        ? TextButton(
+            onPressed: _handleExit,
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            child: const Text('Skip tutorial'),
+          )
+        : null;
 
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
@@ -263,20 +261,19 @@ class _InteractiveTutorialState extends State<InteractiveTutorial>
         ),
         body: SizedBox.expand(
           key: _stackKey,
-          child:
-              isLandscape
-                  ? InteractiveTutorialLandscapeLayout(
-                    boardWidget: boardWidget,
-                    scrimWidget: scrimWidget,
-                    tooltipWidget: tooltipWidget,
-                    skipButton: skipButton,
-                  )
-                  : InteractiveTutorialPortraitLayout(
-                    boardWidget: boardWidget,
-                    scrimWidget: scrimWidget,
-                    tooltipWidget: tooltipWidget,
-                    skipButton: skipButton,
-                  ),
+          child: isLandscape
+              ? InteractiveTutorialLandscapeLayout(
+                  boardWidget: boardWidget,
+                  scrimWidget: scrimWidget,
+                  tooltipWidget: tooltipWidget,
+                  skipButton: skipButton,
+                )
+              : InteractiveTutorialPortraitLayout(
+                  boardWidget: boardWidget,
+                  scrimWidget: scrimWidget,
+                  tooltipWidget: tooltipWidget,
+                  skipButton: skipButton,
+                ),
         ),
       ),
     );

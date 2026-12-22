@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'enum/bot_difficulty.dart';
 
 /// Default zero-map for all bot difficulties.
@@ -188,10 +189,9 @@ class GameStats {
       botLosses: parseDifficultyMap('botLosses'),
       botDraws: parseDifficultyMap('botDraws'),
       totalDraws: (json['totalDraws'] as num?)?.toInt() ?? 0,
-      lastSyncedAt:
-          json['lastSyncedAt'] != null
-              ? DateTime.tryParse(json['lastSyncedAt'] as String)
-              : null,
+      lastSyncedAt: json['lastSyncedAt'] != null
+          ? DateTime.tryParse(json['lastSyncedAt'] as String)
+          : null,
     );
   }
 
@@ -215,10 +215,9 @@ class GameStats {
     } else if (other.lastSyncedAt == null) {
       mergedSync = lastSyncedAt;
     } else {
-      mergedSync =
-          lastSyncedAt!.isAfter(other.lastSyncedAt!)
-              ? lastSyncedAt
-              : other.lastSyncedAt;
+      mergedSync = lastSyncedAt!.isAfter(other.lastSyncedAt!)
+          ? lastSyncedAt
+          : other.lastSyncedAt;
     }
 
     return GameStats(

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:ultimate_tic_tac_toe/models/enum/lobby_state.dart';
+
 import '../models/game_setup.dart';
 import '../models/game_data.dart';
 import '../models/lobby_data.dart';
@@ -28,8 +29,8 @@ class OnlineGameController {
     try {
       User? user = FirebaseAuth.instance.currentUser;
       if (user == null) {
-        UserCredential userCredential =
-            await FirebaseAuth.instance.signInAnonymously();
+        UserCredential userCredential = await FirebaseAuth.instance
+            .signInAnonymously();
         user = userCredential.user;
       }
       return user != null;

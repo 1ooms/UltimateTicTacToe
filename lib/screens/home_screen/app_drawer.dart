@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../controllers/stats_controller.dart';
 import '../how_to_play_screen/how_to_play_screen.dart';
@@ -26,8 +26,9 @@ class AppDrawer extends StatelessWidget {
     final image = AssetImage(
       isDarkMode ? 'assets/icon/icon_dark.png' : 'assets/icon/icon.png',
     );
-    final visualDensity =
-        isLandscape ? VisualDensity.compact : VisualDensity.standard;
+    final visualDensity = isLandscape
+        ? VisualDensity.compact
+        : VisualDensity.standard;
 
     return Drawer(
       child: ListView(
@@ -86,11 +87,10 @@ class AppDrawer extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder:
-                      (ctx) => SettingsScreen(
-                        onChangeThemeMode: onChangeThemeMode,
-                        themeMode: themeMode,
-                      ),
+                  builder: (ctx) => SettingsScreen(
+                    onChangeThemeMode: onChangeThemeMode,
+                    themeMode: themeMode,
+                  ),
                 ),
               );
             },
