@@ -25,11 +25,7 @@ class InteractiveTutorialPortraitLayout extends StatelessWidget {
               horizontal: 16.0,
               vertical: 8.0,
             ),
-            child: Column(
-              children: [
-                boardWidget,
-              ],
-            ),
+            child: Column(children: [boardWidget]),
           ),
         ),
 
