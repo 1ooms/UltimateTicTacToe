@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/controllers/online_game_controller.dart';
 
 class SessionEndedDialog extends StatefulWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/controllers/ad_controller.dart';
 import 'package:ultimate_tic_tac_toe/controllers/audio_controller.dart';
 

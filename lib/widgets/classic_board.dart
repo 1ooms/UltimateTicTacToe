@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:confetti/confetti.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../data/win_patterns.dart';
 import '../models/enum/game_mode.dart';
@@ -131,30 +131,30 @@ class TicTacToeBoardState extends State<TicTacToeBoard> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder:
-          (ctx) => Stack(
-            alignment: Alignment.topCenter,
-            children: [
-              WinDialog(
-                isHost: false,
-                gameMode: GameMode.local,
-                winningPlayer: winner,
-                winnerConfig:
-                    winner == Player.one ? widget.player1 : widget.player2,
-                viewingBoard: showPlayAgain,
-                confettiController: _confettiController,
-                onPlayAgain: _resetGame,
-                onViewBoard: _showPlayAgainButton,
-                buildIcon: buildIcon,
-              ),
-              ConfettiWidget(
-                key: ValueKey(winnerColor),
-                confettiController: _confettiController,
-                blastDirection: pi / 2,
-                colors: [winnerColor],
-              ),
-            ],
+      builder: (ctx) => Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          WinDialog(
+            isHost: false,
+            gameMode: GameMode.local,
+            winningPlayer: winner,
+            winnerConfig: winner == Player.one
+                ? widget.player1
+                : widget.player2,
+            viewingBoard: showPlayAgain,
+            confettiController: _confettiController,
+            onPlayAgain: _resetGame,
+            onViewBoard: _showPlayAgainButton,
+            buildIcon: buildIcon,
           ),
+          ConfettiWidget(
+            key: ValueKey(winnerColor),
+            confettiController: _confettiController,
+            blastDirection: pi / 2,
+            colors: [winnerColor],
+          ),
+        ],
+      ),
     );
 
     playConfetti(winnerColor);
@@ -164,13 +164,12 @@ class TicTacToeBoardState extends State<TicTacToeBoard> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder:
-          (ctx) => DrawDialog(
-            gameMode: GameMode.local,
-            isHost: false,
-            onPlayAgain: _resetGame,
-            onViewBoard: _showPlayAgainButton,
-          ),
+      builder: (ctx) => DrawDialog(
+        gameMode: GameMode.local,
+        isHost: false,
+        onPlayAgain: _resetGame,
+        onViewBoard: _showPlayAgainButton,
+      ),
     );
   }
 
@@ -226,12 +225,12 @@ class TicTacToeBoardState extends State<TicTacToeBoard> {
         const SizedBox(height: 16),
         showPlayAgain
             ? TextButton(
-              onPressed: () {
-                _resetGame();
-                showPlayAgain = false;
-              },
-              child: const Text("Play again"),
-            )
+                onPressed: () {
+                  _resetGame();
+                  showPlayAgain = false;
+                },
+                child: const Text("Play again"),
+              )
             : Container(),
       ],
     );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 export '../../utils/game_mode_gradients.dart';
 
@@ -27,10 +27,9 @@ class GameModeCard extends StatelessWidget {
     final theme = Theme.of(context);
     final hasGradient = gradient != null;
 
-    final firstColor =
-        gradient is LinearGradient
-            ? (gradient as LinearGradient).colors.first
-            : theme.colorScheme.primary;
+    final firstColor = gradient is LinearGradient
+        ? (gradient as LinearGradient).colors.first
+        : theme.colorScheme.primary;
 
     final effectiveIconColor =
         iconColor ?? (hasGradient ? Colors.white : theme.colorScheme.primary);
@@ -41,10 +40,9 @@ class GameModeCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.all(8.0),
       elevation: hasGradient ? 4 : 1,
-      shadowColor:
-          hasGradient
-              ? (shadowColor ?? firstColor.withValues(alpha: 0.4))
-              : null,
+      shadowColor: hasGradient
+          ? (shadowColor ?? firstColor.withValues(alpha: 0.4))
+          : null,
       surfaceTintColor: hasGradient ? Colors.transparent : null,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       clipBehavior: Clip.antiAlias,
@@ -56,8 +54,9 @@ class GameModeCard extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           splashColor: hasGradient ? Colors.white.withValues(alpha: 0.2) : null,
-          highlightColor:
-              hasGradient ? Colors.white.withValues(alpha: 0.1) : null,
+          highlightColor: hasGradient
+              ? Colors.white.withValues(alpha: 0.1)
+              : null,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(24),
