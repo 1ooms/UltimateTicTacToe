@@ -1,9 +1,11 @@
 name: Android Release to Play Store
 
+# Releases are cut by pushing a version tag (for example v1.0.0) that points
+# at a commit on main.
 on:
   push:
-    branches:
-      - main
+    tags:
+      - 'v*.*.*'
 
 jobs:
   deploy:
@@ -12,6 +14,28 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          # Full history is needed to check that the tag is on main.
+          fetch-depth: 0
+
+      - name: Verify tag is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::Tag $GITHUB_REF_NAME is not on main."
+            exit 1
+          fi
+
+      - name: Verify tag matches pubspec version
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          pubspec_version="$(sed -nE \
+            's/^version:[[:space:]]*([^+[:space:]]+).*/\1/p' pubspec.yaml)"
+          if [ "$tag_version" != "$pubspec_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match" \
+              "pubspec version $pubspec_version."
+            exit 1
+          fi
 
       - name: Setup Java
         uses: actions/setup-java@v4
