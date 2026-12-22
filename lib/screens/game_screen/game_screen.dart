@@ -493,7 +493,7 @@ class _GameScreenState extends State<GameScreen> {
         );
       }
 
-      return const Center(child: Text("Waiting for game to start..."));
+      return const _WaitingForGameIndicator();
     }
 
     final isLandscape =
@@ -567,6 +567,25 @@ class _GameScreenState extends State<GameScreen> {
         ),
         bottomNavigationBar:
             isLandscape ? const SizedBox() : const BannerAdWidget(),
+      ),
+    );
+  }
+}
+
+/// Placeholder shown until the game setup is complete and play can begin.
+class _WaitingForGameIndicator extends StatelessWidget {
+  const _WaitingForGameIndicator();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("Waiting for game to start..."),
+          SizedBox(height: 16),
+          CircularProgressIndicator(),
+        ],
       ),
     );
   }
