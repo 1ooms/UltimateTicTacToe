@@ -47,9 +47,9 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          # Keep in sync with pr-checks.yml and the local Flutter version.
+          # The version is environment.flutter in pubspec.yaml.
           channel: 'stable'
-          flutter-version: '3.50.4'
+          flutter-version-file: pubspec.yaml
           cache: true
 
       - name: Decode Keystore

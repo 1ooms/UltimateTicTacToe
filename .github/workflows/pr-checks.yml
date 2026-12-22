@@ -28,9 +28,10 @@ jobs:
         with:
           # Pinned so CI checks the same Flutter you develop with. Without a
           # version, the runner takes the newest stable release, whose new
-          # deprecations fail analyze. Keep in sync with publish.yml.
+          # deprecations fail analyze. The version is environment.flutter in
+          # pubspec.yaml.
           channel: 'stable'
-          flutter-version: '3.50.4'
+          flutter-version-file: pubspec.yaml
           cache: true
 
       - name: Install dependencies
