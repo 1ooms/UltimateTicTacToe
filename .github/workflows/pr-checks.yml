@@ -26,7 +26,11 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Pinned so CI checks the same Flutter you develop with. Without a
+          # version, the runner takes the newest stable release, whose new
+          # deprecations fail analyze. Keep in sync with publish.yml.
           channel: 'stable'
+          flutter-version: '3.44.0'
           cache: true
 
       - name: Install dependencies
