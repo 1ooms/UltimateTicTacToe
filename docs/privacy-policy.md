@@ -16,10 +16,11 @@ app") for Android handles, why, and who it is shared with. The app is made by
 
 - You don't need an account to play, and we never ask for your name, email
   address or other contact details.
-- The app shows banner ads through Google AdMob. AdMob collects and shares
-  device data, such as your advertising ID and approximate location, to show
-  and measure ads. In the European Economic Area, the UK and Switzerland, the
-  app first asks for your consent.
+- The app is for players of all ages, including children. It shows banner
+  ads through Google AdMob, and every ad is requested as child-directed: no
+  personalised ads, no remarketing, no advertising ID, and only ads suitable
+  for general audiences. In the European Economic Area, the UK and
+  Switzerland, the app first asks for your consent.
 - If you play online, the app signs you in anonymously with Firebase and
   stores the game lobby on Google Firebase servers.
 - If you sign in to Google Play Games, your statistics and achievements are
@@ -36,11 +37,21 @@ to us. It is removed when you clear the app's data or uninstall the app.
 
 ## Advertising (Google AdMob)
 
-The app shows banner ads provided by Google AdMob. The Google Mobile Ads SDK
-in the app automatically collects and shares the following data with Google
-for advertising, analytics and fraud prevention:
+The app shows banner ads provided by Google AdMob. Because children may play
+the game, the app treats every player as a child for advertising, following
+Google Play's Families policy:
 
-- **Device or other identifiers:** your Android advertising ID and app set ID.
+- Every ad request is marked as child-directed. Google then shows no
+  personalised ads and no remarketing.
+- Only ads rated suitable for general audiences (rated G) are shown.
+- The app does not have permission to read your Android advertising ID, and
+  the advertising ID is never sent to Google.
+
+To show, measure and protect these ads, the Google Mobile Ads SDK in the app
+collects and shares the following data with Google:
+
+- **Device or other identifiers:** the app set ID, an identifier that is
+  limited to apps from the same developer on your device.
 - **Approximate location:** estimated from your IP address. The app does not
   use your device's GPS or precise location.
 - **App interactions:** for example app launches, ad views and taps on ads.
@@ -55,9 +66,10 @@ and in the [Google Privacy Policy](https://policies.google.com/privacy).
 
 If you are in the European Economic Area, the UK or Switzerland, the app shows
 a consent message from Google when you first open it, before any ad is
-requested. There you choose whether Google and its advertising partners may use
-your data, for example for personalised ads. If you don't give consent, the
-app may show only limited or non-personalised ads, or no ads at all.
+requested. There you choose whether Google may store and use data on your
+device for ads. The ads stay child-directed and non-personalised whatever you
+choose. If you don't give consent, the app may show only limited ads, or no ads
+at all.
 
 You can change your choice at any time under
 **Settings → Ads → Privacy options**. This option appears only where the law
@@ -67,9 +79,7 @@ so it is reset if you clear the app's data.
 ### Turning ads off
 
 You can turn ads off at any time under **Settings → Ads → Off**. The app then
-stops loading ads. You can also reset or delete your advertising ID, or opt
-out of personalised ads, in your Android device settings under
-**Privacy → Ads**.
+stops loading ads.
 
 ## Online play (Google Firebase)
 
@@ -122,8 +132,7 @@ All data the app sends is encrypted in transit using HTTPS/TLS.
 - Online lobbies: deleted when the host leaves, or automatically after one day
   without activity, as described above.
 - Anonymous Firebase user IDs: we can delete them on request.
-- Ad data: kept by Google according to its own policies. You can reset your
-  advertising ID in your Android settings.
+- Ad data: kept by Google according to its own policies.
 - Play Games data: managed through your Google account.
 
 To ask us to delete any data we hold about you, email
@@ -141,9 +150,21 @@ you. If you contact us, we will help where we can.
 
 ## Children
 
-The app is not directed at children under 13. We do not knowingly collect
-personal data from children under 13. If you believe a child has provided us
-with personal data, contact us and we will delete it.
+The app is meant for players of all ages, including children. We designed it
+so that children can play safely:
+
+- The app never asks for a name, email address, age or other contact details,
+  and has no chat or other way for players to talk to each other. Online games
+  share only the lobby code and the moves.
+- All ads are child-directed, non-personalised and suitable for general
+  audiences, and the advertising ID is never read or sent (see
+  "Advertising").
+- Signing in to Google Play Games is optional. The game can be played fully
+  without it.
+
+If you are a parent or guardian and want us to delete data that relates to
+your child, contact us at
+[ljp.ooms@gmail.com](mailto:ljp.ooms@gmail.com).
 
 ## Changes to this policy
 
