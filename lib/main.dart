@@ -5,12 +5,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ultimate_tic_tac_toe/screens/home_screen/home_screen.dart';
 import 'package:ultimate_tic_tac_toe/data/pref_keys.dart';
 import 'package:ultimate_tic_tac_toe/controllers/ad_controller.dart';
 import 'package:ultimate_tic_tac_toe/controllers/audio_controller.dart';
+import 'package:ultimate_tic_tac_toe/controllers/consent_controller.dart';
 import 'package:ultimate_tic_tac_toe/controllers/stats_controller.dart';
 
 import 'firebase_options.dart';
@@ -41,7 +41,6 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  unawaited(MobileAds.instance.initialize());
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
@@ -55,6 +54,9 @@ void main() async {
   await statsController.initialize();
 
   runApp(ProviderScope(child: App(audioController: audioController)));
+
+  // Ads stay off until Google's consent service allows them.
+  unawaited(ConsentController.instance.gatherConsent());
 }
 
 class App extends StatefulWidget {

@@ -8,11 +8,29 @@ import '../models/game_setup.dart';
 import '../models/game_data.dart';
 import '../models/lobby_data.dart';
 
+/// Creates, joins and updates online game lobbies in Firestore.
 class LobbyController {
+  LobbyController({
+    required this.instance,
+    String? Function()? currentUserId,
+    DateTime Function()? clock,
+  }) : _currentUserId =
+           currentUserId ?? (() => FirebaseAuth.instance.currentUser?.uid),
+       _clock = clock ?? DateTime.now;
+
+  /// How long a lobby is kept after its last change.
+  /// Each move refreshes the expiry, so this only removes abandoned lobbies.
+  static const Duration lobbyLifetime = Duration(days: 1);
+
   final FirebaseFirestore instance;
   final String lobbies = 'lobbies';
+  final String? Function() _currentUserId;
+  final DateTime Function() _clock;
 
-  LobbyController({required this.instance});
+  Map<String, dynamic> _withExpiry(Map<String, dynamic> data) => {
+    ...data,
+    'expiresAt': Timestamp.fromDate(_clock().add(lobbyLifetime)),
+  };
 
   void dispose() {}
 
@@ -21,10 +39,12 @@ class LobbyController {
     final lobbyRef = instance.collection(lobbies).doc(lobbyCode);
 
     await lobbyRef.set(
-      LobbyData(
-        state: LobbyState.waiting.name,
-        hostId: FirebaseAuth.instance.currentUser?.uid,
-      ).toJson(),
+      _withExpiry(
+        LobbyData(
+          state: LobbyState.waiting.name,
+          hostId: _currentUserId(),
+        ).toJson(),
+      ),
     );
 
     return lobbyCode;
@@ -55,10 +75,12 @@ class LobbyController {
 
       transaction.update(
         lobbyRef,
-        LobbyData(
-          guestId: FirebaseAuth.instance.currentUser?.uid,
-          state: LobbyState.ready.name,
-        ).toJson(),
+        _withExpiry(
+          LobbyData(
+            guestId: _currentUserId(),
+            state: LobbyState.ready.name,
+          ).toJson(),
+        ),
       );
 
       return true;
@@ -73,10 +95,12 @@ class LobbyController {
 
   Future<void> leaveLobby(String lobbyCode) async {
     final lobbyRef = instance.collection(lobbies).doc(lobbyCode);
-    await lobbyRef.update({
-      'guestId': FieldValue.delete(),
-      'state': LobbyState.waiting.name,
-    });
+    await lobbyRef.update(
+      _withExpiry({
+        'guestId': FieldValue.delete(),
+        'state': LobbyState.waiting.name,
+      }),
+    );
   }
 
   String generatePassCode() {
@@ -102,22 +126,27 @@ class LobbyController {
     await instance
         .collection(lobbies)
         .doc(lobbyCode)
-        .update(LobbyData(state: state).toJson());
+        .update(_withExpiry(LobbyData(state: state).toJson()));
   }
 
   Future<void> startGame(String lobbyCode, GameSetup setup) async {
-    await instance.collection(lobbies).doc(lobbyCode).update({
-      'state': LobbyState.playing.name,
-      'gameSetup': setup.toJson(),
-      'gameData': FieldValue.delete(),
-    });
+    await instance
+        .collection(lobbies)
+        .doc(lobbyCode)
+        .update(
+          _withExpiry({
+            'state': LobbyState.playing.name,
+            'gameSetup': setup.toJson(),
+            'gameData': FieldValue.delete(),
+          }),
+        );
   }
 
   Future<void> updateGameData(String lobbyCode, GameData gameData) async {
     await instance
         .collection(lobbies)
         .doc(lobbyCode)
-        .update(LobbyData(gameData: gameData).toJson());
+        .update(_withExpiry(LobbyData(gameData: gameData).toJson()));
   }
 
   Future<GameSetup?> getGameSetup(String lobbyCode) async {
