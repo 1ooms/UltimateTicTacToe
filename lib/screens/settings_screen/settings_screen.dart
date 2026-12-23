@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:ultimate_tic_tac_toe/controllers/ad_controller.dart';
 import 'package:ultimate_tic_tac_toe/controllers/audio_controller.dart';
+import 'package:ultimate_tic_tac_toe/controllers/consent_controller.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -121,9 +122,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 );
               },
             ),
+            const _PrivacyOptionsButton(),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Lets users change their ad consent where the law requires it.
+///
+/// Google's consent service decides whether the button is needed, for example
+/// for users in the European Economic Area and the UK.
+class _PrivacyOptionsButton extends StatelessWidget {
+  const _PrivacyOptionsButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final consentController = ConsentController.instance;
+    return ValueListenableBuilder<bool>(
+      valueListenable: consentController.privacyOptionsRequired,
+      builder: (context, required, child) {
+        if (!required) return const SizedBox.shrink();
+        return ListTile(
+          leading: const Icon(Icons.privacy_tip_outlined),
+          title: const Text('Privacy options'),
+          subtitle: const Text('Change how ads use your data'),
+          onTap: consentController.showPrivacyOptions,
+        );
+      },
     );
   }
 }
