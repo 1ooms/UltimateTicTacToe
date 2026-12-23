@@ -392,6 +392,22 @@ class _GameScreenState extends State<GameScreen> {
     _showGameSetupDialog();
   }
 
+  /// Asks the user to confirm leaving, and returns whether they want to leave.
+  ///
+  /// A finished local or bot game has nothing left to save, so the user
+  /// leaves without a prompt. Online games always ask, because leaving ends
+  /// the session for the other player too.
+  Future<bool> _confirmLeave() async {
+    final gameFinished = _gameController?.gameFinished ?? false;
+    if (gameFinished && widget.gameMode != GameMode.online) return true;
+
+    final shouldLeave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => LeaveGameDialog(gameMode: widget.gameMode),
+    );
+    return shouldLeave ?? false;
+  }
+
   Widget _buildGameLayout({
     required Widget boardWidget,
     required Player currentPlayer,
@@ -492,12 +508,9 @@ class _GameScreenState extends State<GameScreen> {
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (!didPop && gameStarted) {
-          final shouldLeave = await showDialog<bool>(
-            context: context,
-            builder: (ctx) => LeaveGameDialog(gameMode: widget.gameMode),
-          );
+          final shouldLeave = await _confirmLeave();
 
-          if (shouldLeave == true && context.mounted) {
+          if (shouldLeave && context.mounted) {
             onlineGameController?.cancelSync();
             if (widget.gameMode == GameMode.online) {
               onlineGameController?.setOtherPlayerLeft();
