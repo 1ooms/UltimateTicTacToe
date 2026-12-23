@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ultimate_tic_tac_toe/controllers/ad_controller.dart';
+import 'package:ultimate_tic_tac_toe/controllers/consent_controller.dart';
 
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key, this.adSize = AdSize.banner});
@@ -24,25 +25,35 @@ class BannerAdWidget extends StatefulWidget {
 class _BannerAdWidgetState extends State<BannerAdWidget> {
   BannerAd? _bannerAd;
   final adController = AdController();
+  final consentController = ConsentController.instance;
+
+  late final Listenable _adConditions = Listenable.merge([
+    adController.adSettingNotifier,
+    consentController.canRequestAds,
+  ]);
+
+  bool get _showAds =>
+      adController.adSettingNotifier.value &&
+      consentController.canRequestAds.value;
 
   @override
   void initState() {
     super.initState();
-    adController.adSettingNotifier.addListener(_adSettingChanged);
-    if (adController.adSettingNotifier.value) {
+    _adConditions.addListener(_adConditionsChanged);
+    if (_showAds) {
       _loadAd();
     }
   }
 
   @override
   void dispose() {
-    adController.adSettingNotifier.removeListener(_adSettingChanged);
+    _adConditions.removeListener(_adConditionsChanged);
     _bannerAd?.dispose();
     super.dispose();
   }
 
-  void _adSettingChanged() {
-    if (adController.adSettingNotifier.value && _bannerAd == null) {
+  void _adConditionsChanged() {
+    if (_showAds && _bannerAd == null) {
       _loadAd();
     }
   }
@@ -75,14 +86,14 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: adController.adSettingNotifier,
-      builder: (context, showAd, child) {
+    return ListenableBuilder(
+      listenable: _adConditions,
+      builder: (context, child) {
         return SafeArea(
           child: SizedBox(
             width: widget.adSize.width.toDouble(),
             height: widget.adSize.height.toDouble(),
-            child: (showAd && _bannerAd != null)
+            child: (_showAds && _bannerAd != null)
                 ? AdWidget(ad: _bannerAd!)
                 : const SizedBox(),
           ),
