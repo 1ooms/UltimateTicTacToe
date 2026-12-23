@@ -1,7 +1,7 @@
 import 'dart:developer' as developer;
 
 import 'package:flutter/foundation.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:ultimate_tic_tac_toe/services/child_directed_ads.dart';
 import 'package:ultimate_tic_tac_toe/services/consent_service.dart';
 
 /// Gathers ad consent and tells the app when ads may be requested.
@@ -14,7 +14,7 @@ class ConsentController {
   ConsentController({
     this._consentService = const ConsentService(),
     Future<void> Function()? initializeAds,
-  }) : _initializeAds = initializeAds ?? _initializeMobileAds;
+  }) : _initializeAds = initializeAds ?? initializeChildDirectedAds;
 
   /// The controller the app uses.
   static final ConsentController instance = ConsentController();
@@ -28,10 +28,6 @@ class ConsentController {
 
   /// Whether the settings screen must offer a way to change consent.
   final ValueNotifier<bool> privacyOptionsRequired = ValueNotifier<bool>(false);
-
-  static Future<void> _initializeMobileAds() async {
-    await MobileAds.instance.initialize();
-  }
 
   /// Updates the consent status and shows the consent form if needed.
   ///
