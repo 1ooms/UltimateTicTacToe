@@ -1,10 +1,14 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ultimate_tic_tac_toe/data/pref_keys.dart';
 
 class AudioController {
   static final AudioController _singleton = AudioController._internal();
-  late bool soundSetting;
+
+  /// Whether sounds are on. Defaults to on until the saved setting is read.
+  bool soundSetting = true;
 
   factory AudioController() {
     return _singleton;
@@ -47,9 +51,24 @@ class AudioController {
     prefs.setBool(PrefKeys.soundSetting, soundSetting);
   }
 
+  /// Plays a loaded sound when sounds are on.
+  ///
+  /// A sound that cannot play, for example because the audio device failed,
+  /// is logged and skipped, so a tap in the game never fails because of it.
   void playSound(String assetKey) {
-    if (soundSetting && _loadedSounds.containsKey(assetKey)) {
-      _soLoud!.play(_loadedSounds[assetKey]!);
+    final source = _loadedSounds[assetKey];
+    final soLoud = _soLoud;
+    if (!soundSetting || source == null || soLoud == null) return;
+    try {
+      soLoud.play(source);
+    } on Exception catch (error, stackTrace) {
+      developer.log(
+        'Could not play $assetKey',
+        name: 'AudioController',
+        level: 900,
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 }
