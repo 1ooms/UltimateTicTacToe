@@ -11,7 +11,11 @@ import '../controllers/game_controller.dart';
 import 'lobby_controller.dart';
 
 class OnlineGameController {
-  late LobbyController lobbyController;
+  // Created on first use, so the controller can be built and report a failed
+  // connection even when Firebase did not start.
+  late LobbyController lobbyController = LobbyController(
+    instance: FirebaseFirestore.instance,
+  );
 
   String? currentLobbyCode;
   bool isHost = false;
@@ -20,10 +24,6 @@ class OnlineGameController {
   GameController? _gameController;
   void Function(String)? onOnlineSessionEnded;
   void Function()? onGameRestarted;
-
-  OnlineGameController() {
-    lobbyController = LobbyController(instance: FirebaseFirestore.instance);
-  }
 
   Future<bool> initialize() async {
     try {

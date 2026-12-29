@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -12,6 +13,7 @@ import 'package:ultimate_tic_tac_toe/controllers/ad_controller.dart';
 import 'package:ultimate_tic_tac_toe/controllers/audio_controller.dart';
 import 'package:ultimate_tic_tac_toe/controllers/consent_controller.dart';
 import 'package:ultimate_tic_tac_toe/controllers/stats_controller.dart';
+import 'package:ultimate_tic_tac_toe/services/startup.dart';
 
 import 'firebase_options.dart';
 
@@ -41,22 +43,51 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _logUncaughtErrors();
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Each service starts on its own, so the game always opens: without online
+  // play if Firebase fails, without sound if the audio device fails.
+  await runStartupStep(
+    'Firebase',
+    () =>
+        Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
+  );
 
   final audioController = AudioController();
-  await audioController.initialize();
-
-  final adController = AdController();
-  await adController.initialize();
-
-  final statsController = StatsController();
-  await statsController.initialize();
+  await runStartupStep('Sound', audioController.initialize);
+  await runStartupStep('Ad setting', AdController().initialize);
+  await runStartupStep('Statistics', StatsController().initialize);
 
   runApp(ProviderScope(child: App(audioController: audioController)));
 
   // Ads stay off until Google's consent service allows them.
   unawaited(ConsentController.instance.gatherConsent());
+}
+
+/// Logs errors that no code caught, so they show up in `adb logcat` with a
+/// stack trace instead of passing silently.
+void _logUncaughtErrors() {
+  final previousOnError = FlutterError.onError;
+  FlutterError.onError = (details) {
+    developer.log(
+      'Uncaught Flutter error',
+      name: 'App',
+      level: 1000,
+      error: details.exception,
+      stackTrace: details.stack,
+    );
+    previousOnError?.call(details);
+  };
+  PlatformDispatcher.instance.onError = (error, stackTrace) {
+    developer.log(
+      'Uncaught error',
+      name: 'App',
+      level: 1000,
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return true;
+  };
 }
 
 class App extends StatefulWidget {
